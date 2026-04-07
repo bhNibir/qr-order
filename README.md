@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# QR Café — MVP demo
 
-## Getting Started
+Mobile-first demo: scan a QR code (or open the menu), add items to the cart, then use **Pay (demo)** for a fake successful payment. No login, no backend — menu and cart are local to the browser session.
 
-First, run the development server:
+## Run locally
+
+Install dependencies and start the dev server (this project uses [Bun](https://bun.sh)):
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
+bun install
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Demo flow
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Step | Route | What to do |
+|------|--------|------------|
+| 1 | `/` | QR encodes `{origin}/menu`. Use **Open menu** or scan with a phone on the same network (use your machine’s LAN URL for the QR to work from another device). |
+| 2 | `/menu` | Add items; open **Cart** when ready. |
+| 3 | `/checkout` | Review lines, then **Pay (demo)**. |
+| 4 | `/order/success` | Confirmation with order id and totals (also survives refresh via `sessionStorage`). |
 
-## Learn More
+## Scripts
 
-To learn more about Next.js, take a look at the following resources:
+- `bun dev` — development server
+- `bun run build` — production build
+- `bun run start` — run production server
+- `bun run lint` — Biome check
+- `bun run format` — Biome format
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Stack
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- [Next.js](https://nextjs.org) (App Router)
+- [Tailwind CSS](https://tailwindcss.com) v4 + shadcn-style tokens
+- [react-qr-code](https://github.com/rosskhanas/react-qr-code) for the QR on the home page
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Next steps for a real café pilot: Supabase/Firebase for orders, Stripe Checkout, and a staff dashboard with realtime status updates.
