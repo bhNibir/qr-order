@@ -54,7 +54,7 @@ export default function Home() {
         </div>
 
         <p className="text-center text-xs text-muted-foreground">
-          No account required. This is a local MVP demo.
+          No account required. This is a demo.
         </p>
       </main>
     </div>

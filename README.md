@@ -1,10 +1,10 @@
 # QR Café — MVP demo
 
-Mobile-first demo: scan a QR code (or open the menu), add items to the cart, then use **Pay (demo)** for a fake successful payment. No login, no backend — menu and cart are local to the browser session.
+Mobile-first demo: scan a QR code (or open the menu), add items to the cart, then complete a **demo payment** (no real charge). No login and no backend — menu and cart live in the browser for this MVP.
 
 ## Run locally
 
-Install dependencies and start the dev server (this project uses [Bun](https://bun.sh)):
+This project uses [Bun](https://bun.sh):
 
 ```bash
 bun install
@@ -17,10 +17,16 @@ Open [http://localhost:3000](http://localhost:3000).
 
 | Step | Route | What to do |
 |------|--------|------------|
-| 1 | `/` | QR encodes `{origin}/menu`. Use **Open menu** or scan with a phone on the same network (use your machine’s LAN URL for the QR to work from another device). |
-| 2 | `/menu` | Add items; open **Cart** when ready. |
-| 3 | `/checkout` | Review lines, then **Pay (demo)**. |
-| 4 | `/order/success` | Confirmation with order id and totals (also survives refresh via `sessionStorage`). |
+| 1 | `/` | The QR points to `{origin}/menu`. Use **Open menu**, **Go to cart**, or **Download PNG** / **Download SVG** to save the QR for printing. To scan from a phone, use your machine’s **LAN URL** (same Wi‑Fi) so the code resolves on the device. |
+| 2 | `/menu` | Browse items (with category labels and illustrations). Adjust quantities; a **sticky bar** at the bottom shows **Total** and **Pay now** (goes to checkout). You can also use **Cart** in the header. |
+| 3 | `/checkout` | Review lines and totals, then **Pay (demo)**. |
+| 4 | `/order/success` | Confirmation with order id and line items. The last order is kept in `sessionStorage` so a refresh still shows it. |
+
+## Features (this build)
+
+- **QR**: Generated on the home page; optional **PNG** or **SVG** download for signage or testing.
+- **Menu**: Mock catalog grouped by category; **Pay now** + running **total** on a fixed bottom bar when you have items in the cart.
+- **Checkout**: Demo-only payment that clears the cart and routes to success.
 
 ## Scripts
 
@@ -34,6 +40,8 @@ Open [http://localhost:3000](http://localhost:3000).
 
 - [Next.js](https://nextjs.org) (App Router)
 - [Tailwind CSS](https://tailwindcss.com) v4 + shadcn-style tokens
-- [react-qr-code](https://github.com/rosskhanas/react-qr-code) for the QR on the home page
+- [react-qr-code](https://github.com/rosskhanas/react-qr-code) for QR rendering on the home page
 
-Next steps for a real café pilot: Supabase/Firebase for orders, Stripe Checkout, and a staff dashboard with realtime status updates.
+## Next steps (real café pilot)
+
+Persist orders (e.g. Supabase or Firebase), **Stripe Checkout** for real payments, and a **staff dashboard** with realtime order status (new / preparing / done).
